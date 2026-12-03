@@ -3,6 +3,7 @@ const { createApp } = require('../../../src/shared/create-app');
 const { HttpError } = require('../../../src/shared/http-error');
 const { createTasksRepository } = require('./repository');
 const { validateTask, validateTaskFilters } = require('./validation');
+const openApiDocument = require('../../../docs/openapi.json');
 
 function parseId(value) {
   if (!/^[1-9]\d*$/.test(value)) {
@@ -53,6 +54,7 @@ function createTasksApp(repository) {
   return createApp({
     resourcePath: 'tasks',
     resourceName: 'tasks',
+    openApiDocument,
     router: createTasksRouter(repository),
   });
 }

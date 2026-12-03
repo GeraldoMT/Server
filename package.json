@@ -11,6 +11,8 @@
     "dev:courses": "nodemon services/courses/src/server.js",
     "dev:tasks": "nodemon services/tasks/src/server.js",
     "db:init": "node scripts/init-db.js",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:integration": "jest --runInBand --testPathIgnorePatterns=tests/unit",
     "test": "jest --runInBand"
   },
   "keywords": [],
@@ -20,7 +22,8 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "jest": "^30.2.0",

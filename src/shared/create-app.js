@@ -1,13 +1,19 @@
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
 const { HttpError } = require('./http-error');
 
-function createApp({ resourcePath, router, resourceName }) {
+function createApp({ resourcePath, router, resourceName, openApiDocument }) {
   const app = express();
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok', service: resourceName });
   });
+
+  app.get('/openapi.json', (_req, res) => {
+    res.json(openApiDocument);
+  });
+  app.use('/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument));
 
   app.use(`/api/v1/${resourcePath}`, router);
 

@@ -91,6 +91,8 @@ Los campos de `POST` y `PUT` son obligatorios. Los códigos son únicos; el corr
 
 Ejecuta `npm test`. Las pruebas ejercitan ambos contratos HTTP sin requerir una instancia de PostgreSQL; para desarrollo y ejecución real sí se utiliza PostgreSQL.
 
+Las pruebas unitarias se ejecutan con `npm run test:unit` y las pruebas de integración HTTP con `npm run test:integration`. La documentación OpenAPI/Swagger se encuentra en `docs/openapi.json`; al iniciar cualquiera de los servicios, abre `/docs` para explorar y probar los endpoints, o `/openapi.json` para consultar la especificación.
+
 ## Arquitectura
 
 ```text

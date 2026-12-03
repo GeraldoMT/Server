@@ -1,0 +1,474 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "APIs de Universidad XYZ y TaskFlow",
+    "version": "1.0.0",
+    "description": "Contratos REST de los microservicios de estudiantes, cursos y tareas. Cada servicio se ejecuta en su propio puerto."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3001",
+      "description": "Servicio de estudiantes"
+    }
+  ],
+  "tags": [
+    { "name": "Estudiantes" },
+    { "name": "Cursos" },
+    { "name": "Tareas" }
+  ],
+  "paths": {
+    "/api/v1/students": {
+      "get": {
+        "tags": ["Estudiantes"],
+        "summary": "Listar estudiantes",
+        "responses": {
+          "200": {
+            "description": "Lista de estudiantes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Student" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Estudiantes"],
+        "summary": "Registrar estudiante",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/StudentInput"
+        },
+        "responses": {
+          "201": {
+            "description": "Estudiante creado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Student" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/api/v1/students/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": ["Estudiantes"],
+        "summary": "Consultar estudiante por ID",
+        "responses": {
+          "200": {
+            "description": "Estudiante encontrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Student" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "put": {
+        "tags": ["Estudiantes"],
+        "summary": "Actualizar estudiante",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/StudentInput"
+        },
+        "responses": {
+          "200": {
+            "description": "Estudiante actualizado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Student" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      },
+      "delete": {
+        "tags": ["Estudiantes"],
+        "summary": "Eliminar estudiante",
+        "responses": {
+          "204": { "description": "Estudiante eliminado" },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/api/v1/courses": {
+      "servers": [
+        {
+          "url": "http://localhost:3002",
+          "description": "Servicio de cursos"
+        }
+      ],
+      "get": {
+        "tags": ["Cursos"],
+        "summary": "Listar cursos",
+        "responses": {
+          "200": {
+            "description": "Lista de cursos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Course" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Cursos"],
+        "summary": "Registrar curso",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CourseInput"
+        },
+        "responses": {
+          "201": {
+            "description": "Curso creado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Course" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/api/v1/courses/{id}": {
+      "servers": [
+        {
+          "url": "http://localhost:3002",
+          "description": "Servicio de cursos"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": ["Cursos"],
+        "summary": "Consultar curso por ID",
+        "responses": {
+          "200": {
+            "description": "Curso encontrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Course" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "put": {
+        "tags": ["Cursos"],
+        "summary": "Actualizar curso",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CourseInput"
+        },
+        "responses": {
+          "200": {
+            "description": "Curso actualizado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Course" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      },
+      "delete": {
+        "tags": ["Cursos"],
+        "summary": "Eliminar curso",
+        "responses": {
+          "204": { "description": "Curso eliminado" },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/api/v1/tasks": {
+      "servers": [
+        {
+          "url": "http://localhost:3003",
+          "description": "Servicio de tareas"
+        }
+      ],
+      "get": {
+        "tags": ["Tareas"],
+        "summary": "Listar y filtrar tareas",
+        "parameters": [
+          {
+            "name": "assignedUser",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Filtra por usuario asignado"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["pending", "in_progress", "completed"]
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["low", "medium", "high"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de tareas filtrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Task" }
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" }
+        }
+      },
+      "post": {
+        "tags": ["Tareas"],
+        "summary": "Crear tarea",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/TaskInput"
+        },
+        "responses": {
+          "201": {
+            "description": "Tarea creada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Task" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" }
+        }
+      }
+    },
+    "/api/v1/tasks/{id}": {
+      "servers": [
+        {
+          "url": "http://localhost:3003",
+          "description": "Servicio de tareas"
+        }
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": ["Tareas"],
+        "summary": "Consultar tarea por ID",
+        "responses": {
+          "200": {
+            "description": "Tarea encontrada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Task" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "put": {
+        "tags": ["Tareas"],
+        "summary": "Actualizar tarea",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/TaskInput"
+        },
+        "responses": {
+          "200": {
+            "description": "Tarea actualizada",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Task" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "delete": {
+        "tags": ["Tareas"],
+        "summary": "Eliminar tarea",
+        "responses": {
+          "204": { "description": "Tarea eliminada" },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "requestBodies": {
+      "StudentInput": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/StudentInput" }
+          }
+        }
+      },
+      "CourseInput": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/CourseInput" }
+          }
+        }
+      },
+      "TaskInput": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/TaskInput" }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Datos inválidos",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Registro no encontrado",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Conflicto de unicidad",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "StudentInput": {
+        "type": "object",
+        "required": ["code", "names", "surnames", "email", "career"],
+        "properties": {
+          "code": { "type": "string", "maxLength": 30 },
+          "names": { "type": "string", "maxLength": 120 },
+          "surnames": { "type": "string", "maxLength": 120 },
+          "email": { "type": "string", "format": "email", "maxLength": 254 },
+          "career": { "type": "string", "maxLength": 150 }
+        }
+      },
+      "Student": {
+        "allOf": [
+          { "$ref": "#/components/schemas/StudentInput" },
+          {
+            "type": "object",
+            "properties": { "id": { "type": "integer", "readOnly": true } }
+          }
+        ]
+      },
+      "CourseInput": {
+        "type": "object",
+        "required": ["code", "name", "credits", "teacher"],
+        "properties": {
+          "code": { "type": "string", "maxLength": 30 },
+          "name": { "type": "string", "maxLength": 150 },
+          "credits": { "type": "integer", "minimum": 1, "maximum": 30 },
+          "teacher": { "type": "string", "maxLength": 150 }
+        }
+      },
+      "Course": {
+        "allOf": [
+          { "$ref": "#/components/schemas/CourseInput" },
+          {
+            "type": "object",
+            "properties": { "id": { "type": "integer", "readOnly": true } }
+          }
+        ]
+      },
+      "TaskInput": {
+        "type": "object",
+        "required": ["title", "description", "priority", "status", "assignedUser"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 150 },
+          "description": { "type": "string", "maxLength": 2000 },
+          "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "completed"]
+          },
+          "assignedUser": { "type": "string", "maxLength": 100 }
+        }
+      },
+      "Task": {
+        "allOf": [
+          { "$ref": "#/components/schemas/TaskInput" },
+          {
+            "type": "object",
+            "properties": { "id": { "type": "integer", "readOnly": true } }
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string" },
+          "details": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

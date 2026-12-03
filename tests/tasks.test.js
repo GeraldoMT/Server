@@ -65,4 +65,16 @@ describe('API de tareas', () => {
       .query({ unknown: 'value' })
       .expect(400);
   });
+
+  test('expone Swagger UI y el documento OpenAPI', async () => {
+    await request(app)
+      .get('/openapi.json')
+      .expect(200)
+      .then(({ body }) => {
+        expect(body.openapi).toBe('3.0.3');
+        expect(body.paths['/api/v1/tasks']).toBeDefined();
+      });
+
+    await request(app).get('/docs/').expect(200).expect('Content-Type', /html/);
+  });
 });
